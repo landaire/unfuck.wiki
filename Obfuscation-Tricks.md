@@ -1,5 +1,7 @@
 gabe_k's deep-dive into Python obfuscation at NolaCon 2016 can be found here: https://www.youtube.com/watch?v=kLf8zrPUu8c
 
+The same module obfuscated and deobfuscated:
+
 ![Obfuscated vs Deobfuscated](https://github.com/landaire/unfuck/blob/main/img/obfuscated_bytecode.png)
 
 Here's a rough overview of some of the common tricks:

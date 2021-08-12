@@ -1,3 +1,7 @@
+gabe_k's deep-dive into Python obfuscation at NolaCon 2016 can be found here: https://www.youtube.com/watch?v=kLf8zrPUu8c
+
+Here's a rough overview of some of the common tricks:
+
 1. Some decompilers such as `uncompyle` rely on lifting the bytecode to its assembly/IL. `uncompyle` in particular uses AST matching to reconstruct the pattern that *could* have been responsible for generating that code. For example, the following pattern is used to construct an `import` statement:
 
 ```

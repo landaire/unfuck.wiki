@@ -50,7 +50,28 @@ The 3 `POP_TOP` instructions will never be queued for disassembly since there is
 - Some set operations.
 - Some dict operations.
 - Constant propagation across code objects.
-- No out-of-box support for remapped opcodes, although this could be done trivially.
+- No out-of-box support for remapped opcodes in the `unfuck` CLI tool, although this could be done trivially.
 - Loop unrolling.
 - No tracing through generators.
 - No handling of exceptions.
+- No automatic unwrapping of nested, serialized code objects that are decoded at runtime and `exec`'d. This can be handled specifically for your application by leveraging the [const_jmp_instruction_walker](https://docs.rs/unfuck/0.2.0/unfuck/smallvm/fn.const_jmp_instruction_walker.html). e.g.:
+
+```rust
+trace!("Found the target function -- finding constant index");
+const_jmp_instruction_walker(
+    function_code.code.as_slice(),
+    Arc::clone(&function_code.consts),
+    |instr, _offset| {
+        if let TargetOpcode::LOAD_CONST = instr.opcode {
+            constant_index = Some(instr.arg.unwrap() as usize);
+            // stop walking instructions
+            WalkerState::Break
+        } else {
+            WalkerState::Continue
+        }
+    },
+)
+.expect("failed to walk function instructions");
+```
+
+While this is a very naive example, the walker provides a very powerful state machine that can be abused to single-step the VM by returning various [`WalkerState`](https://docs.rs/unfuck/0.2.0/unfuck/smallvm/enum.WalkerState.html) results and modifying your own state machine as you encounter instructions in the VM.

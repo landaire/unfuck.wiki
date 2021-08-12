@@ -17,7 +17,7 @@ You can paste paste the contents of these files on [https://dreampuf.github.io/G
 
 ### Hand-Crafted, Artisan PYC Files
 
-@gabe_k developed a tool called `pyasm` which can disassemble `.pyc` files into a custom format called a `.pyasm` file. You can modify the contents of the `.pyasm` file to remove unwanted unwanted instructions, recompile-it with the `makepy` command, and attempt decompilation again. This may help understand what patterns are tripping up the decompiler.
+gabe_k developed a tool called `pyasm` which can disassemble `.pyc` files into a custom format called a `.pyasm` file. You can modify the contents of the `.pyasm` file to remove unwanted unwanted instructions, recompile-it with the `makepy` command, and attempt decompilation again. This may help understand what patterns are tripping up the decompiler.
 
 pyasm can be found here: https://github.com/gabe-k/pyasm
 

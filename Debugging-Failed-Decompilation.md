@@ -1,4 +1,4 @@
-# Graphs
+### Graphs
 
 It may be useful to try figuring out why decompiling some deobfuscated code did not work. One of the most helpful debugging tools is viewing the Graphviz graphs betweeen passes in the deobfuscator and diffing changes. When using `unfuck` you can pass the `-g` flag which will create `.dot` files in your current directory. The names of these files are formatted as follows:
 
@@ -15,7 +15,7 @@ It may be useful to try figuring out why decompiling some deobfuscated code did 
 
 You can paste paste the contents of these files on [https://dreampuf.github.io/GraphvizOnline] to generate an SVG of the bytecode's call graph.
 
-# Hand-Crafted, Artisan PYC Files
+### Hand-Crafted, Artisan PYC Files
 
 @gabe_k developed a tool called `pyasm` which can disassemble `.pyc` files into a custom format called a `.pyasm` file. You can modify the contents of the `.pyasm` file to remove unwanted unwanted instructions, recompile-it with the `makepy` command, and attempt decompilation again. This may help understand what patterns are tripping up the decompiler.
 
